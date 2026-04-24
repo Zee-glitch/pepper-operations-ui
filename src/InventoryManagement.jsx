@@ -7,7 +7,8 @@ const InventoryManagement = () => {
 
   // This fires the second the component loads, fetching live data from your Node server
   useEffect(() => {
-    axios.get('http://localhost:5001/api/inventory')
+    // The dashboard now queries the global Render server
+    axios.get('https://pepper-operations-api.onrender.com/api/inventory')
       .then(response => {
         setInventory(response.data);
         setLoading(false);
@@ -17,7 +18,6 @@ const InventoryManagement = () => {
         setLoading(false);
       });
   }, []);
-
   return (
     <div style={{ padding: '20px', border: '1px solid #e5e7eb', borderRadius: '8px', backgroundColor: '#ffffff' }}>
       <h2 style={{ color: '#111827', borderBottom: '2px solid #f3f4f6', paddingBottom: '10px' }}>
